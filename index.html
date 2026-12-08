@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>board</title>
+<style>
+  @font-face { font-family: "Kalam"; font-weight: 700; src: url("/engine/fonts/kalam-devanagari-700-normal.woff2") format("woff2");
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+  @font-face { font-family: "Kalam"; font-weight: 700; src: url("/engine/fonts/kalam-latin-700-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Kalam"; font-weight: 400; src: url("/engine/fonts/kalam-devanagari-400-normal.woff2") format("woff2");
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+  @font-face { font-family: "Kalam"; font-weight: 400; src: url("/engine/fonts/kalam-latin-400-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  html, body { margin: 0; padding: 0; background: #555; overflow: hidden; }
+  #frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; transform-origin: top left; }
+  #board { position: absolute; left: 22px; top: 22px; width: 1876px; height: 1036px; overflow: hidden; }
+  #tex { position: absolute; inset: 0; width: 1876px; height: 1036px; }
+  .page { position: absolute; inset: 0; }
+  .item { position: absolute; font-family: "Kalam", sans-serif; font-weight: 700; line-height: 1.32; }
+  .line { position: absolute; white-space: nowrap; left: 0; isolation: isolate; }
+  .measure { position: absolute; visibility: hidden; font-family: "Kalam", sans-serif; font-weight: 700; line-height: 1.32; white-space: normal; }
+  svg.ink { position: absolute; left: 0; top: 0; width: 1876px; height: 1036px; overflow: visible; pointer-events: none; }
+  #pen { position: absolute; left: 0; top: 0; width: 150px; height: 150px; transform-origin: 0 0; display: none; overflow: visible;
+    filter: drop-shadow(4px 8px 6px rgba(0,0,0,0.25)); }
+  #eraser { position: absolute; width: 230px; height: 112px; display: none; border-radius: 14px; box-shadow: 0 8px 18px rgba(0,0,0,0.25); }
+  #wipe { position: absolute; inset: 0; display: none; }
+  #thumbSticker { position: absolute; display: none; font-family: "Kalam", sans-serif; font-weight: 700; color: #fff;
+    background: #d62828; padding: 6px 30px 2px; border-radius: 16px; transform: rotate(-6deg); box-shadow: 0 8px 18px rgba(0,0,0,0.3); }
+</style>
+</head>
+<body>
+<div id="frame"><div id="board">
+  <canvas id="tex" width="938" height="518"></canvas>
+  <div id="pages"></div>
+  <div id="wipe"></div>
+  <div id="eraser"></div>
+  <div id="thumbSticker"></div>
+  <svg id="pen" viewBox="0 0 150 150">
+    <g id="penMarker" transform="rotate(-38 0 0)">
+      <polygon id="penTip" points="0,0 14,-7 14,7" fill="#1b2a4a"/>
+      <rect x="14" y="-11" width="24" height="22" rx="3" fill="#e9edf2" stroke="#9aa3ad" stroke-width="1.5"/>
+      <rect x="38" y="-14" width="120" height="28" rx="6" fill="#f4f6f8" stroke="#9aa3ad" stroke-width="1.5"/>
+      <rect id="penCap" x="120" y="-15" width="40" height="30" rx="6" fill="#1b2a4a"/>
+      <rect x="60" y="-14" width="40" height="6" fill="#d0d6dd"/>
+    </g>
+    <g id="penChalk" transform="rotate(-38 0 0)" style="display:none">
+      <rect x="0" y="-9" width="95" height="18" rx="7" fill="#f3f1ea" stroke="#cfcac0" stroke-width="1.5"/>
+      <rect x="0" y="-9" width="12" height="18" rx="5" fill="#ffffff"/>
+    </g>
+  </svg>
+</div></div>
+<script src="/engine/board.js"></script>
+<script>
+(() => {
+  const frame = document.getElementById("frame");
+  function fitFrame() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    frame.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener("resize", fitFrame);
+  fitFrame();
+  window.addEventListener("load", async () => {
+    try {
+      const ready = await window.__ready;
+      const duration = ready.duration || 30;
+      let start = null;
+      function play(now) {
+        if (start === null) start = now;
+        const elapsed = ((now - start) / 1000) % duration;
+        window.renderFrame(elapsed);
+        requestAnimationFrame(play);
+      }
+      requestAnimationFrame(play);
+    } catch (error) { console.error("Whiteboard preview could not start:", error); }
+  });
+})();
+</script>
+</body>
+</html>

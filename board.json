@@ -1,0 +1,11 @@
+{
+  "fps": 30,
+  "duration": 37,
+  "style": {"theme":"white","exam":"Introduction to Science","subject":"General Science","progress":true,"dim_wrong":true,"pen":true,"cps":16},
+  "thumbnail": {"lines":[{"text":"Introduction to Science","size":"xl"},{"text":"General Science","size":"md"},{"text":"Lesson preview","size":"sm"}],"sticker":"LEARN"},
+  "pages": [
+    {"type":"title","start":0,"lines":[{"text":"Introduction to Science","at":0.5,"end":2.7,"size":"xl"},{"text":"General Science","at":3,"end":4.8,"size":"lg"}]},
+    {"type":"question","start":6,"number":1,"total":1,"question":{"text":"Which planet is known as the Red Planet?","at":7,"end":11},"options":[{"label":"A","text":"Earth","at":12,"end":13.8},{"label":"B","text":"Mars","at":14.2,"end":16},{"label":"C","text":"Jupiter","at":16.4,"end":18.2},{"label":"D","text":"Venus","at":18.6,"end":20.4}],"think":{"at":21,"secs":5},"answer":{"label":"B","at":27},"notes":[{"text":"Mars appears reddish because of iron oxide on its surface.","at":30,"end":34}]},
+    {"type":"outro","start":35,"lines":[{"text":"Thank you for learning!","at":35.2,"size":"xl"}]}
+  ]
+}
